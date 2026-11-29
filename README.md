@@ -21,7 +21,18 @@ Research questions:
 - Export question and answer CSVs with post IDs, user IDs, titles, bodies, tags, timestamps, and accepted-answer indicators where available.
 - Document collection parameters, pagination, quota/backoff handling, and missing records. Exclude interactions without identifiable asker or answerer IDs from the graph and report the exclusions.
 - Clean HTML and separate code from prose so code tokens do not dominate verb matching or toxicity scoring. Preserve raw text for review.
-- The pilot script collects Python-tagged Stack Overflow questions and their answers. It saves the original HTML and cleaned text in two CSV files linked by question_id. After installing the dependencies, runs python3 scripts/collect_data.py from the project folder.
+- The pilot script collects Python-tagged questions and answers. It saves the original HTML and cleaned text in two CSV files linked by `question_id`.
+
+After installing the dependencies, run these commands from the project folder:
+
+```bash
+python3 scripts/collect_data.py
+python3 scripts/clean_data.py
+```
+
+If you already have the pilot CSVs, start with `clean_data.py`. It reads `questions.csv` and `answers.csv` from `data/pilot` and writes processed copies to `data/processed`. Use `--input-dir` and `--output-dir` to choose different directories.
+
+The processed CSVs retain the original `body_html`, question titles, IDs, and other metadata. The `clean_text` column contains case-preserving body prose with HTML entities decoded and whitespace collapsed. Use the question title and `clean_text` for Bloom’s classification, and answer `clean_text` for toxicity scoring. The `code_text` column stores inline and block code in source order, with a blank line between snippets.
 
 ## 2. User Interaction Network
 
@@ -89,7 +100,7 @@ Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, an
 
 ## Repository Status
 
-The repository is currently a scaffold. Existing search-related code belongs to the earlier proposal; the network and text-analysis pipeline described here is planned work. Search, embeddings, answer recommendation, and a web interface are outside the required project scope.
+The pilot collection and text preprocessing scripts are available. The network, Bloom’s classification, and toxicity analysis are planned. Existing search-related code belongs to the earlier proposal.
 
 ## Getting Started
 
@@ -99,7 +110,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-These commands install the current scaffold dependencies; they do not yet run the planned analysis pipeline.
+After installation, follow the collection and cleaning commands in Section 1.
 
 ## License
 
