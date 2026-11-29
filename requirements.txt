@@ -6,3 +6,4 @@ matplotlib
 jupyter
 requests
 beautifulsoup4
+detoxify==0.5.4

@@ -56,6 +56,30 @@ Research questions:
 - Keep edge frequency based on distinct questions and toxicity means based on individual answers; document these different denominators.
 - Compare toxicity distributions and sample counts across Bloom's levels. Discuss uncertainty, class imbalance, model errors, and the limits of drawing conclusions from observational data.
 
+### Run the toxicity analysis
+
+From the repository root, after installing the requirements and collecting the CSVs:
+
+```bash
+python3 scripts/score_toxicity.py
+```
+
+The first scoring run downloads the Detoxify `original` checkpoint and tokenizer files. The script reads processed answers when available and otherwise uses `data/pilot/answers.csv`. It looks for Bloom’s labels in `data/bloom-results/question_labels.csv`, then falls back to the processed or pilot questions CSV. Use `--answers`, `--questions`, and `--output-dir` to select different paths. The questions CSV supplies `question_id`, `asker_id`, and, when available, `bloom_level`.
+
+The default output is `data/toxicity/`.
+
+| File | Contents |
+| --- | --- |
+| `answer_toxicity.csv` | Original answer fields, joined asker and Bloom level, toxicity score from 0 to 1, and scoring status |
+| `edge_toxicity.csv` | One row per directed answerer-to-asker pair |
+| `edge_bloom_toxicity.csv` | One row per directed pair and Bloom level |
+| `bloom_toxicity.csv` | Counts, mean, quartiles, and score range for each level |
+| `toxicity_run.json` | Model, checkpoint, installed version, input paths, preprocessing, and exclusion counts |
+
+Edge weights count distinct questions. Each scored answer contributes once to the toxicity mean, including when multiple answers come from the same user on the same question. Empty prose has a blank score and still counts as an answer. An answer needs a matching question row and both user IDs to appear in the edge tables. Answers with missing or unresolved Bloom labels go into `Unclassified`. The level comparison includes answers with missing user IDs.
+
+Scores are estimates based on cleaned prose and the model can truncate long answers. A model trained on general comments may misread technical language or quoted remarks. Use scored answer counts to interpret the summaries, especially for sparsely represented levels. The comparisons describe the collected sample.
+
 ## Deliverables
 
 - Reproducible API collection and preprocessing scripts.
@@ -89,7 +113,7 @@ Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, an
 
 ## Repository Status
 
-The repository is currently a scaffold. Existing search-related code belongs to the earlier proposal; the network and text-analysis pipeline described here is planned work. Search, embeddings, answer recommendation, and a web interface are outside the required project scope.
+This branch includes pilot collection and toxicity analysis. The toxicity script can consume question labels produced by the Bloom’s classification branch. Existing search-related code belongs to the earlier proposal.
 
 ## Getting Started
 
@@ -99,7 +123,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-These commands install the current scaffold dependencies; they do not yet run the planned analysis pipeline.
+After installation, follow the pilot collection instructions in Section 1 and the toxicity analysis instructions in Section 5.
 
 ## License
 
