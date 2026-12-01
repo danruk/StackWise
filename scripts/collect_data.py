@@ -1,4 +1,5 @@
 import csv
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -6,10 +7,15 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from stackwise.preprocess import split_post_body
+
 API = "https://api.stackexchange.com/2.3"
 TAG = "python"
 QUESTION_LIMIT = 25
-OUTPUT = Path(__file__).resolve().parents[1] / "data" / "pilot"
+OUTPUT = ROOT / "data" / "pilot"
 
 
 def get_posts(endpoint, limit=None, **filters):
@@ -48,12 +54,8 @@ def get_posts(endpoint, limit=None, **filters):
 
 def clean_text(body_html):
     """Keep the prose and leave code out of the cleaned version."""
-    soup = BeautifulSoup(body_html, "html.parser")
-    for block in soup.find_all("pre"):
-        block.decompose()
-    for code in soup.find_all("code"):
-        code.decompose()
-    return " ".join(soup.get_text(" ", strip=True).split())
+    prose, _ = split_post_body(body_html)
+    return prose
 
 
 def user_id(post):

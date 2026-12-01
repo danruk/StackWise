@@ -1,0 +1,7 @@
+verb,level,rationale
+concatenate,Applying,Join values using a known operation.
+deduplicate,Applying,Apply a method to remove repeated entries.
+deserialize,Applying,Convert stored data back into a usable object using an established format.
+memoize,Applying,Apply caching to reuse a computed result.
+subclass,Creating,Define a new class derived from an existing one.
+unpickle,Applying,Load a serialized Python object using an existing mechanism.
