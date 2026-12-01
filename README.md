@@ -59,6 +59,32 @@ The processed CSVs retain the original `body_html`, question titles, IDs, and ot
 - Export the remaining unmatched verbs and create a manual fallback lookup mapping them to Bloom's levels, with a rationale for each mapping.
 - Report coverage from direct matching, lemmatization, synonym expansion, and manual fallback separately.
 
+### Run the classifier
+
+From the repository root, after installing the requirements and collecting the question CSV:
+
+```bash
+python3 -m nltk.downloader averaged_perceptron_tagger_eng wordnet
+python3 scripts/classify_bloom.py
+```
+
+The script uses `data/processed/questions.csv` when available and otherwise reads `data/pilot/questions.csv`. Use `--questions` and `--output-dir` to supply other paths. The input requires `question_id`, `title`, and `clean_text`.
+
+The classifier tags the title and cleaned body separately and considers verbs and the seed phrase “carry out.” It excludes common forms of *be*, *do*, and *have* to reduce auxiliary matches. For each verb, it tries an exact seed match, a WordNet verb lemma, WordNet verb synonyms, and the manual verb table in that order. Synonym matching uses all available verb senses. A question takes the level supported by its strongest available method. When that method supports multiple levels, the question goes to review with an empty level. Questions with no matches also go to review. Tagging errors, multiple verb senses, and verbs that describe background activity can all affect the proposed level.
+
+The default output is `data/bloom-results/`.
+
+| File | Contents |
+| --- | --- |
+| `question_labels.csv` | Original question columns, the proposed or reviewed level, method, status, and JSON evidence for each matched or unmatched verb |
+| `questions_to_review.csv` | Ambiguous and unmatched questions with blank `level` and `rationale` columns for review |
+| `unmatched_verbs.csv` | Unmatched verb lemmas and occurrence counts with blank `level` and `rationale` columns |
+| `coverage.json` | Question counts by status and classification method, plus verb occurrence counts by matching method |
+
+The seed vocabulary comes from the [ACM CCECC table](https://ccecc.acm.org/assessment/blooms-for-computing). The default `data/bloom/manual_verbs.csv` includes starter mappings for common Python operations. To add dataset-specific mappings, copy that file, append reviewed entries from `unmatched_verbs.csv`, and rerun with `--manual-verbs path/to/manual_verbs.csv`.
+
+To review a question, copy `questions_to_review.csv` to a separate file, fill in the level and rationale, and rerun with `--question-reviews path/to/reviews.csv`. You can also audit an existing label by adding its `question_id`, corrected `level`, and `rationale` to the review file. The override retains the automatic evidence.
+
 ## 5. Answer Toxicity — Two-Person Requirement
 
 - Use a pretrained model such as [Detoxify](https://github.com/unitaryai/detoxify) to score each answer from 0 (neutral) to 1 (toxic).
@@ -99,8 +125,7 @@ The processed CSVs retain the original `body_html`, question titles, IDs, and ot
 Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
-
-The pilot collection and text preprocessing scripts are available. The network, Bloom’s classification, and toxicity analysis are planned. Existing search-related code belongs to the earlier proposal.
+The repository includes scripts for pilot data collection, text preprocessing and Bloom’s classification. Network and toxicity analysis are planned. Existing search-related code belongs to the earlier proposal.
 
 ## Getting Started
 
@@ -110,7 +135,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-After installation, follow the collection and cleaning commands in Section 1.
+After installation, follow the data collection and cleaning commands in Section 1, then run the Bloom’s classifier using the instructions in Section 4.
 
 ## License
 
