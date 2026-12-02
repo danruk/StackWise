@@ -43,6 +43,27 @@ The processed CSVs retain the original `body_html`, question titles, IDs, and ot
 - Calculate in-degree centrality, out-degree centrality, HITS hub scores, and HITS authority scores. Report full-network metrics for the displayed users, with weighted interaction totals reported separately from degree centrality.
 - Interpret scores according to the edge direction: incoming edges indicate receiving answers and outgoing edges indicate providing answers. Explain the structural meaning of hubs and authorities without assuming these scores directly measure expertise.
 
+### Run the network analysis
+
+After collecting the CSVs, run the following from the repository root. Generate Bloom’s labels first to populate the six level-specific graphs.
+
+```bash
+python3 scripts/build_network.py
+```
+
+The script reads `data/bloom-results/question_labels.csv` when available and falls back to processed or pilot questions. It uses processed answers when available and otherwise uses pilot answers. Use `--questions`, `--answers`, `--output-dir`, and `--display-users` to override the defaults. The questions CSV needs `question_id` and `asker_id`, with an optional `bloom_level`. The answers CSV needs `answer_id`, `question_id`, and `answerer_id`.
+
+| Output in `data/network/` | Contents |
+| --- | --- |
+| `user_metrics.csv` and `displayed_user_metrics.csv` | Full-network metrics for all users and for the displayed subset |
+| `edges.csv` and `bloom_edges.csv` | Directed edge weights, overall and by Bloom level |
+| `network.png` and six level PNGs | Induced graphs using the same selected users, positions, and size scales |
+| `network_summary.json` | Input counts, answer exclusions, user selection, and omitted edge and interaction counts overall and by level |
+
+The network includes identifiable askers, even for questions without eligible answers. Answers without a matching question or both user IDs are counted as exclusions. The display selects the 20 users with the most questions asked plus distinct eligible questions answered, breaking ties by user ID as text. A self-answer contributes to both activity counts, edge weights, and HITS. Degree centrality counts distinct other users and divides by the number of other users in the full network.
+
+Unweighted HITS assigns higher hub scores to answerers who point to high-authority askers, and higher authority scores to askers who receive answers from high-hub answerers. The scores describe the structure of the collected interactions. Blank or unresolved Bloom labels are counted as `Unclassified` in the edge table and summary and still contribute to the overall network.
+
 ## 3. Bloom's Taxonomy Classification
 
 - Use the supplied [Bloom's verbs table for computing](https://ccecc.acm.org/assessment/blooms-for-computing) to classify question titles and prose as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
@@ -149,7 +170,7 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
-The repository includes scripts for pilot data collection, text preprocessing, Bloom’s classification, and answer toxicity scoring. The toxicity script can use the question labels produced by the Bloom’s classifier. Network analysis is planned. Existing search-related code belongs to the earlier proposal.
+The repository includes collection, preprocessing, Bloom classification, network analysis, and answer toxicity scripts. The [final analysis protocol](docs/final-analysis.md) documents the fixed sampling window, data dictionary, and end-to-end run with reviewed Bloom labels.
 
 ## Getting Started
 
