@@ -5,3 +5,14 @@ deserialize,Applying,Convert stored data back into a usable object using an esta
 memoize,Applying,Apply caching to reuse a computed result.
 subclass,Creating,Define a new class derived from an existing one.
 unpickle,Applying,Load a serialized Python object using an existing mechanism.
+benchmark,Evaluating,Assess performance against a baseline or specified criterion.
+encode,Applying,Use an encoding to represent data in a specified format.
+extract,Applying,Use a defined operation to pull values from a larger representation.
+initialize,Applying,Set starting values or state using an established operation.
+invalidate,Applying,Apply an operation to mark cached state unusable.
+isolate,Analyzing,Separate a component or variable to identify its role in an outcome.
+parse,Applying,Use grammar or parsing rules to read structured input.
+reify,Applying,Turn an abstract reference into its concrete runtime object.
+serialize,Applying,Use a serialization format to represent an object for storage or transport.
+troubleshoot,Analyzing,Investigate symptoms and trace their causes.
+truncate,Applying,Apply a defined limit to shorten a value or sequence.
