@@ -170,7 +170,7 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
-The repository includes collection, preprocessing, Bloom classification, network analysis, and answer toxicity scripts. The [final analysis protocol](docs/final-analysis.md) documents the fixed sampling window, data dictionary, and end-to-end run with reviewed Bloom labels.
+The repository includes scripts for data collection, text preprocessing, Bloom’s classification, user interaction network analysis, and answer toxicity scoring. The network and toxicity scripts can use the question labels produced by the Bloom’s classifier. The [final analysis protocol](docs/final-analysis.md) documents the fixed sampling window, data dictionary, and end-to-end run with reviewed Bloom’s labels. Existing search-related code belongs to the earlier proposal.
 
 ## Getting Started
 
@@ -180,7 +180,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-fter installation, follow the data collection and cleaning commands in Section 1, run the Bloom’s classifier in Section 4, then follow the toxicity analysis instructions in Section 5.
+After installation, follow the data collection and cleaning commands in Section 1 and run the Bloom’s classifier in Section 4. Then run the network analysis in Section 2 and the toxicity analysis in Section 5.
 
 ## License
 
