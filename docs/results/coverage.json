@@ -1,0 +1,22 @@
+{
+  "total_questions": 25,
+  "questions_by_status": {
+    "classified": 11,
+    "ambiguous": 13,
+    "unmatched": 1
+  },
+  "classified_questions_by_method": {
+    "direct": 10,
+    "lemmatized": 1,
+    "synonym": 0,
+    "manual_verb": 0,
+    "manual_question": 0
+  },
+  "verb_occurrences_by_method": {
+    "direct": 51,
+    "lemmatized": 51,
+    "synonym": 147,
+    "manual_verb": 15,
+    "unmatched": 173
+  }
+}

@@ -1,0 +1,26 @@
+question_id,level,rationale
+80015414,Analyzing,Diagnose how a worker exception changes as it crosses an interpreter boundary.
+80015408,Analyzing,Trace how formatting and nested templates pass through the rendering and escaping stages.
+80015401,Applying,Find and use the installation procedure for the required GUI package on this distribution.
+80015329,Analyzing,Identify which added operation triggered reification of the lazy import.
+80015255,Applying,Use an appropriate encoding and write operation to transmit the cipher intact.
+80015253,Applying,Use a JSON serialization and decoding mechanism that preserves sentinel identity.
+80015187,Applying,Pass a documented runtime flag to the appropriate step of an existing build flow.
+80015170,Evaluating,Assess whether the benchmark method and reported overhead are credible against alternative measurements.
+80015150,Applying,Implement direction checking within the existing elevator control and GUI flow.
+80015139,Analyzing,Identify why the current query returns duplicates instead of distinct values.
+80015095,Analyzing,Isolate why projecting a vector changes the outcome of an otherwise identical sorted query.
+80015028,Analyzing,Explain the unexpected slowdown by examining the compilation and execution behavior of the loop.
+80015022,Applying,Configure the existing development environment to provide Django auto-import suggestions.
+80015000,Applying,Use a supported inspection mechanism to observe import state without changing it.
+80014992,Applying,Use an HTML form mechanism to collect a filename without sending file contents.
+80014991,Creating,Design a concurrency policy that coordinates invalidation and multiple in-flight tasks.
+80014919,Analyzing,Trace why an existing endpoint returns a null response.
+80014888,Applying,Use AST conditions to restrict an existing selector to the intended assignments.
+80014856,Applying,Implement an update-time uniqueness check against the proposed value.
+80014848,Creating,Design a self-contained build process under offline and circular bootstrap constraints.
+80014777,Applying,Use tensor comparisons and reductions to produce the required grouped sums.
+80014774,Remembering,Identify whether a dynamic lazy-import API exists.
+80014764,Analyzing,Explain the type checker’s different treatment of a literal and an alias.
+80014740,Analyzing,Trace why the existing exception handlers do not catch the reported failures.
+80014691,Analyzing,Diagnose the interaction between threads and coroutines during repeated publishing.

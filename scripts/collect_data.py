@@ -1,3 +1,4 @@
+import argparse
 import csv
 import sys
 import time
@@ -62,26 +63,22 @@ def user_id(post):
     return (post.get("owner") or {}).get("user_id", "")
 
 
-def save_csv(filename, columns, rows):
-    with (OUTPUT / filename).open("w", newline="", encoding="utf-8") as file:
+def save_csv(path, columns, rows):
+    with path.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=columns)
         writer.writeheader()
         writer.writerows(rows)
 
 
-def main():
-    # Sample older questions so they have had time to receive answers.
-    end = datetime.now(timezone.utc) - timedelta(days=30)
-    start = end - timedelta(days=7)
-
+def collect(start, end, limit, output):
     questions = get_posts(
         "/questions",
-        limit=QUESTION_LIMIT,
+        limit=limit,
         tagged=TAG,
         sort="creation",
         order="desc",
         fromdate=int(start.timestamp()),
-        todate=int(end.timestamp()),
+        todate=int(end.timestamp()) - 1,
     )
     if not questions:
         raise RuntimeError("No questions found. Try a different date window.")
@@ -93,7 +90,7 @@ def main():
         ids = ";".join(str(q["question_id"]) for q in batch)
         answers.extend(get_posts(f"/questions/{ids}/answers"))
 
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
 
     question_rows = [
         {
@@ -124,9 +121,9 @@ def main():
         for a in answers
     ]
 
-    save_csv("questions.csv", list(question_rows[0]), question_rows)
+    save_csv(output / "questions.csv", list(question_rows[0]), question_rows)
     save_csv(
-        "answers.csv",
+        output / "answers.csv",
         ["answer_id", "question_id", "answerer_id", "created_at_unix",
          "is_accepted", "body_html", "clean_text", "usable_for_graph"],
         answer_rows,
@@ -135,17 +132,41 @@ def main():
     usable = sum(row["usable_for_graph"] for row in answer_rows)
     summary = (
         f"Tag: {TAG}\n"
-        f"Question window (UTC): {start.isoformat()} to {end.isoformat()}\n"
-        f"Selection: newest {QUESTION_LIMIT} questions in that window\n"
+        f"Question window (UTC): {start.isoformat()} to {end.isoformat()} (end exclusive)\n"
+        f"Selection: newest {limit} questions in that window\n"
+        f"Retrieved at (UTC): {datetime.now(timezone.utc).isoformat()}\n"
         f"Questions collected: {len(question_rows)}\n"
         f"Answers collected: {len(answer_rows)}\n"
         f"Answers usable for the graph: {usable}\n"
         f"Answers excluded from the graph due to missing user IDs: "
         f"{len(answer_rows) - usable}\n"
     )
-    (OUTPUT / "pilot_summary.txt").write_text(summary, encoding="utf-8")
+    (output / "pilot_summary.txt").write_text(summary, encoding="utf-8")
     print(summary)
-    print(f"Files saved in: {OUTPUT}")
+    print(f"Files saved in: {output}")
+
+
+def utc_date(value):
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("Expected a UTC date in YYYY-MM-DD format.") from error
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Collect Python-tagged Stack Overflow posts.")
+    parser.add_argument("--start", type=utc_date, help="Inclusive UTC date")
+    parser.add_argument("--end", type=utc_date, help="Exclusive UTC date")
+    parser.add_argument("--limit", type=int, default=QUESTION_LIMIT)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    if (args.start is None) != (args.end is None) or (args.start and args.start >= args.end):
+        parser.error("Provide both --start and --end, with --start earlier than --end.")
+    if args.limit < 1:
+        parser.error("--limit must be positive.")
+    end = args.end or datetime.now(timezone.utc).replace(microsecond=0) - timedelta(days=30)
+    start = args.start or end - timedelta(days=7)
+    collect(start, end, args.limit, args.output_dir)
 
 
 if __name__ == "__main__":
