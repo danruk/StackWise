@@ -170,7 +170,7 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
-The repository includes scripts for pilot data collection, text preprocessing, Bloom’s classification, answer toxicity scoring, and user interaction network analysis. Both toxicity and network analysis can use the question labels produced by the Bloom’s classifier. Existing search-related code belongs to the earlier proposal.
+The repository includes scripts for data collection, text preprocessing, Bloom’s classification, user interaction network analysis, and answer toxicity scoring. The network and toxicity scripts can use the question labels produced by the Bloom’s classifier. The [final analysis protocol](docs/final-analysis.md) documents the fixed sampling window, data dictionary, and end-to-end run with reviewed Bloom’s labels. Existing search-related code belongs to the earlier proposal.
 
 ## Getting Started
 
