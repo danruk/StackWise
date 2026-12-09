@@ -52,7 +52,7 @@ The December 2, 2026 retrieval returned 25 questions and 27 answers. All answers
 | `questions.csv` | `e5be8b7a6997371db228909f2b783d99672f30ae9269d09a52bd87b49706fe3a` |
 | `answers.csv` | `6c2dd5bde3692b3a244d0f28444668af51616515d80b67a4caff66a7b1e34561` |
 
-A single AI-assisted review applied the rubric to all 25 questions. Before review, the classifier labeled 11 questions, flagged 13 as ambiguous, and left one unmatched. Two of the 11 automatic labels agreed with the review. The review supplied the 14 unresolved labels and corrected nine others. Across all extracted verb occurrences, 51 matched directly, 51 by lemmatization, 147 by synonyms, and 188 remained unmatched. The existing manual verb lookup matched none in this sample. Context-dependent judgments are recorded in the [question reviews](../data/bloom/final_question_reviews.csv).
+A single AI-assisted review applied the rubric to all 25 questions. Before review, the classifier labeled 11 questions, flagged 13 as ambiguous, and left one unmatched. Two of the 11 automatic labels agreed with the review. The review supplied the 14 unresolved labels and corrected nine others. Across all extracted verb occurrences, 51 matched directly, 51 by lemmatization, 147 by synonyms, 15 by manual fallback, and 173 remained unmatched. Context-dependent judgments are recorded in the [question reviews](../data/bloom/final_question_reviews.csv).
 
 Detoxify `original` scored all 27 cleaned answers with Detoxify 0.5.4, PyTorch 2.15.0, and Transformers 5.25.1.
 

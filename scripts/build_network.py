@@ -187,7 +187,10 @@ def run(args):
     displayed = metrics[:args.display_users]
     selected = [row["user_id"] for row in displayed]
     shown = graph.subgraph(selected)
-    positions = nx.spring_layout(shown, seed=42, weight="weight")
+    # Keep each component together while giving every user room for a label.
+    components = sorted((sorted(group) for group in nx.weakly_connected_components(shown)),
+                        key=lambda group: (-len(group), group))
+    positions = nx.circular_layout([user for group in components for user in group])
     max_activity = displayed[0]["activity"] if displayed else 1
     sizes = {row["user_id"]: 360 + 1900 * row["activity"] / max_activity for row in displayed}
     max_weight = max((weight for _, _, weight in shown.edges.data("weight")), default=1)
