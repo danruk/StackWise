@@ -175,7 +175,7 @@ The repository includes collection, preprocessing, Bloom classification, network
 ## Final Report and Presentation
 
 - [Final report](docs/final-report.md)
-- [Presentation video](docs/presentation.mp4) and [transcript](docs/presentation-transcript.md)
+- https://www.youtube.com/watch?v=ZXEqynCVQJc and [transcript](docs/presentation-transcript.md)
 - [Reproduction protocol and data dictionary](docs/final-analysis.md)
 
 ## Getting Started
