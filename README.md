@@ -1,12 +1,14 @@
 # StackWise
 
 
-StackWise is a planned two-person project that builds and analyzes a knowledge network from Stack Overflow. It combines social network analysis and text analysis to study who helps whom, the cognitive levels of questions and the toxicity of answers.
+StackWise is a two-person COSC 329 project that builds and analyzes a knowledge network from Stack Overflow. It combines social network analysis and text analysis to study who helps whom, the cognitive levels of questions and the toxicity of answers.
 
+
+**Start here:** [Final report](docs/final-report.md) · [Testing and reproduction](docs/testing.md) · [Figures](docs/figures/) · [Results and source links](docs/results/) · [Presentation transcript](docs/presentation-transcript.md)
 
 ## Project Goal and Scope
 
-The project follows the assignment's two-person option: all one-person requirements, plus verb set expansion and answer toxicity labeling. This replaces the previous search and recommendation proposal. Both partners will submit the same shared plan and confirm the scope with the instructor after reading week.
+The project follows the assignment's two-person option: all one-person requirements, plus verb set expansion and answer toxicity labeling. This replaces the previous search and recommendation proposal.
 
 Research questions:
 
@@ -159,18 +161,28 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 | Toxicity analysis | Score answers and aggregate by edge and Bloom's level | Answer scores, edge means, and comparisons across levels |
 | Integration | Combine results and prepare the final deliverables | Reproducible analysis, shared report, and presentation |
 
-## Proposed Partner Responsibilities
+## Responsibilities in the original plan
 
 - **Partner 1:** Lead API collection, data documentation, graph construction, network metrics, and visualization.
 - **Partner 2:** Lead text preprocessing, Bloom's classification, verb expansion, manual mappings, and toxicity scoring.
-- **Both partners:** Agree on schemas and labeling rules, audit classifications, interpret results, integrate the pipeline, and prepare the report and presentation. Confirm names and responsibilities together before submission.
+- **Both partners:** Agree on schemas and labeling rules, audit classifications, interpret results, integrate the pipeline, and prepare the report and presentation. See the final report for actual contributions.
 
 ## Planned Tech Stack
 
 Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
-The repository includes collection, preprocessing, Bloom classification, network analysis, and answer toxicity scripts. The [final analysis protocol](docs/final-analysis.md) documents the fixed sampling window, data dictionary, and end-to-end run with reviewed Bloom labels.
+The collection, preprocessing, directed network, Bloom classification and expansion, and toxicity pipeline are implemented. The report demonstrates them with seven figures, network metrics, the review decisions and verb coverage, and recorded toxicity summaries. Legacy search code in `src/stackwise/search.py` belongs to the earlier proposal.
+
+| Feature | Where to find it |
+| --- | --- |
+| Collection and HTML cleaning | [scripts](scripts/), [data dictionary](docs/final-analysis.md), [post source indexes](docs/results/) |
+| Bloom levels and verb expansion | [classifier](src/stackwise/bloom.py), [verb tables and reviews](data/bloom/), [coverage and unmatched verbs](docs/results/) |
+| Network, degree and HITS | [network script](scripts/build_network.py), [seven figures](docs/figures/), [edge tables and metrics](docs/results/) |
+| Answer scoring and edge-level averages | [scoring script](scripts/score_toxicity.py), [recorded level summaries](docs/results/bloom_toxicity.csv) |
+| Verification | [test cases](tests/test_stackwise.py), [test criteria and results](docs/testing.md) |
+
+**Known reproduction limit:** The public repo does not contain the December 2 raw text or recorded answer-level and per-edge score exports. A December 9 query returned 28 answers instead of 27. The checked-in post indexes reproduce the recorded graph; a fresh collection cannot substitute for the archived text when reproducing exact model scores. The first full scoring run needs the pretrained checkpoint and tokenizer downloads.
 
 ## Final Report and Presentation
 
@@ -181,9 +193,10 @@ The repository includes collection, preprocessing, Bloom classification, network
 ## Getting Started
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
 ```
 
 After installation, follow the [reproduction protocol](docs/final-analysis.md) to collect posts, review the Bloom labels, and run the network and toxicity stages on the same snapshot.
