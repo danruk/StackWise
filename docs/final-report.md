@@ -73,4 +73,4 @@ Repository history attributes the pilot collector, scope documentation, and inte
 
 The repository includes the collector, preprocessing, classifier, network, toxicity, and end-to-end analysis scripts. The recorded snapshot and full outputs are in the local `data/final/` directory. The figures and aggregate tables linked here are included with the report. The [protocol and data dictionary](final-analysis.md) describe how to regenerate the results and what each file contains.
 
-[Presentation video](presentation.mp4) · [Presentation transcript](presentation-transcript.md)
+https://www.youtube.com/watch?v=ZXEqynCVQJc· [Presentation transcript](presentation-transcript.md)
