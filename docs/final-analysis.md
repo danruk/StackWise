@@ -66,3 +66,7 @@ Detoxify `original` scored all 27 cleaned answers with Detoxify 0.5.4, PyTorch 2
 | Creating | 2 | 3 | 0.0009 | 0.0007 | 0.0007–0.0011 |
 
 Analyzing had the highest observed mean. Its median was similar to the other populated levels, and two levels had only one scored answer each. The small, uneven sample and single-reviewer rubric limit what can be concluded from the differences. Answers from the same question may be related, and the model can misread technical wording or truncate long answers.
+
+## What can be reproduced from the public repository
+
+See [testing and reproduction](testing.md) for offline tests, the recorded network replay, source post indexes and the results of a fresh API check. The December 9 fetch returned the same question IDs but one newer answer, and neither raw CSV hash matched the recorded snapshot. Use the original archived CSVs for exact reproduction of the historical text and model scores.

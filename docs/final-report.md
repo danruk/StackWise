@@ -28,7 +28,7 @@ One AI-assisted review labeled every question using its primary requested cognit
 
 ### Answer toxicity
 
-Detoxify `original` 0.5.4 assigned a score from 0 to 1 to each answer’s cleaned prose. For each directed pair and directed pair within a Bloom level, the analysis averaged the individual answer scores and recorded the scored answer count. Edge frequencies continued to count distinct questions. Bloom-level summaries used all scored answers and reported means, medians, and quartiles. [Detoxify model documentation](https://github.com/unitaryai/detoxify)
+Detoxify `original` 0.5.4 assigned a score from 0 to 1 to each answer’s cleaned prose. For each directed pair and directed pair within a Bloom level, the analysis averaged the individual answer scores and recorded the scored answer count. Edge frequencies continued to count distinct questions. Bloom-level summaries used all scored answers and reported means, medians, and quartiles. We used the pretrained model as supplied; we did not train or fine-tune it. Bloom classification was rule based. [Detoxify model documentation](https://github.com/unitaryai/detoxify)
 
 ## Results
 
@@ -36,7 +36,7 @@ Detoxify `original` 0.5.4 assigned a score from 0 to 1 to each answer’s cleane
 
 Twenty accounts asked questions and 21 provided answers. Account `32863643` led the sample with three questions asked and six answered. It also had the highest normalized in-degree (0.103), out-degree (0.077), HITS hub score (0.312), and HITS authority score (0.454). Its six incoming question interactions included four from other users and two self-answers. The full graph had 16 weakly connected components, and the largest contained 10 users. The leading account’s scores reflect its position in this sample’s interaction structure.
 
-The 20-user display preserved 11 of 25 directed edges and 13 of 27 distinct question interactions across those edges. The full-network metrics and edge tables retain the remaining activity. [Full user metrics](results/user_metrics.csv)
+The 20-user display preserved 11 of 25 directed edges and 13 of 27 distinct question interactions across those edges. The full-network metrics and edge tables retain the remaining activity. [Full user metrics](results/user_metrics.csv) · [Displayed user metrics](results/displayed_user_metrics.csv) · [Overall edges](results/edges.csv)
 
 ![The directed graph induced by the 20 most active users](figures/network.png)
 
@@ -59,7 +59,13 @@ Analyzing produced the most distinct interactions, with 13 across 13 directed pa
 
 All 27 answers received scores. Analyzing had the highest observed mean, 0.00109 across 13 answers, and also the highest single score, 0.00495. Its median was 0.00072, close to Applying’s median of 0.00066. Two levels had a single score each and Understanding had no observations. These group sizes and overlapping observed distributions provide little basis for attributing toxicity differences to cognitive level. [Full-precision toxicity summaries](results/bloom_toxicity.csv)
 
-## Limitations
+## Discussion and limitations
+
+We expected the verb list to identify explicit requests, and adding synonyms did increase coverage more than any other expansion step. The unexpected result was that only 2 of 11 automatic question labels agreed with the contextual review. More matches can add ambiguity when a verb describes a failed attempt rather than the task being requested. A follow-up could prioritize the title and sentences that state the request, then compare that rule with the current baseline against labels from two independent reviewers.
+
+Applying was the largest category by question count, but Analyzing led by interaction count. These measure different things: one question can draw answers from several users, and other questions draw none. A larger sample from several time windows could compare interactions per question, and a sensitivity check could show how excluding self-answers affects HITS rankings.
+
+The chart's overlapping score ranges and small groups leave little evidence for a stable relationship between toxicity and Bloom level. A follow-up could sample more questions per level, check a subset of scores against independent human judgments of technical prose, and account for replies clustered within the same question when estimating uncertainty.
 
 The convenience sample covers one tag, one short period, and the newest posts within that period. Posts may change after collection. Repeated interactions and answers to the same question can be related. The induced figure omits edges to and between users outside the displayed subset. HITS values are sensitive to the graph’s composition and describe connectivity in the sample.
 
@@ -71,6 +77,6 @@ Repository history attributes the pilot collector, scope documentation, and inte
 
 ## Reproducibility and presentation
 
-The repository includes the collector, preprocessing, classifier, network, toxicity, and end-to-end analysis scripts. The recorded snapshot and full outputs are in the local `data/final/` directory. The figures and aggregate tables linked here are included with the report. The [protocol and data dictionary](final-analysis.md) describe how to regenerate the results and what each file contains.
+The [test cases](../tests/test_stackwise.py) exercised API paging and backoff with mocked responses, preprocessing, Bloom matching and review validation, graph direction and weighting, centrality behavior, toxicity aggregation with fixed model scores, and consistency of the recorded tables. All seven passed. Separately, a fresh API collection reproduced the question IDs and automatic Bloom coverage and found one new answer. Rebuilding the graph with the [question index](results/question_index.csv) and [answer index](results/answer_index.csv) reproduced the recorded Bloom edges and user metrics exactly. The current checks did not rerun Detoxify on the original December 2 text. See the [testing notes](testing.md) for commands, criteria, and access to the test data. The [protocol and data dictionary](final-analysis.md) describe the full pipeline and snapshot requirements.
 
 [Presentation video](presentation.mp4) · [Presentation transcript](presentation-transcript.md)
