@@ -76,15 +76,15 @@ Unweighted HITS assigns higher hub scores to answerers who point to high-authori
 
 ## 4. Verb Set Expansion — Two-Person Requirement
 
-- Check for an exact match in the table first.
-- If there’s no match, use WordNet to try the verb’s basic form, like changing “comparing” to “compare.” If that still doesn’t work, try synonyms.
-- If a word or its synonyms point to multiple levels, use the question’s meaning to decide and document your rule.
-- Save a list of verbs that still don’t match. Make a small lookup table where you assign a level by hand and explain why.
-- Report how many matches came from each step: exact matches, basic forms, synonyms, and manual matches.
-- Extract verbs and preserve the matching evidence and classification method for each question.
-- Document a consistent rule for questions matching multiple levels. Manually review ambiguous or unmatched questions and record the final label and rationale instead of silently assigning a default level.
-- Audit a sample of question labels and discuss the limitations of using verbs as a proxy for cognitive level.
-- Create a separate edge for each user pair and Bloom's level, weighted by distinct questions answered at that level. Present the original network plus six level-specific graphs if parallel edges become cluttered.
+- Checked for an exact match in the table first.
+- If there’s no match, used WordNet to try the verb’s basic form, like changing “comparing” to “compare.” If that still doesn’t work, tried synonyms.
+- If a word or its synonyms point to multiple levels, used the question’s meaning to decide and document your rule.
+- Saved a list of verbs that still don’t match. Made a small lookup table where we added by hand and exported the verbs that still had no match.
+- Reported how many matches came from each step: exact matches, basic forms, synonyms, and manual matches.
+- Extracted verbs and preserve the matching evidence and classification method for each question.
+- Documented a consistent rule for questions matching multiple levels. Manually reviewed ambiguous or unmatched questions and recorded the final label and rationale instead of silently assigning a default level.
+- Audited a sample of question labels and discussed the limitations of using verbs as a proxy for cognitive level.
+- Created a separate edge for each user pair and Bloom's level, weighted by distinct questions answered at that level. Presented the original network plus six level-specific graphs if parallel edges become cluttered.
 
 
 ### Run the classifier
@@ -98,7 +98,7 @@ python3 scripts/classify_bloom.py
 
 The script uses `data/processed/questions.csv` when available and otherwise reads `data/pilot/questions.csv`. Use `--questions` and `--output-dir` to supply other paths. The input requires `question_id`, `title`, and `clean_text`.
 
-The classifier tags the title and cleaned body separately and considers verbs and the seed phrase “carry out.” It excludes common forms of *be*, *do*, and *have* to reduce auxiliary matches. For each verb, it tries an exact seed match, a WordNet verb lemma, WordNet verb synonyms, and the manual verb table in that order. Synonym matching uses all available verb senses. A question takes the level supported by its strongest available method. When that method supports multiple levels, the question goes to review with an empty level. Questions with no matches also go to review. Tagging errors, multiple verb senses, and verbs that describe background activity can all affect the proposed level.
+The classifier checks the title and cleaned body separately and considers verbs and the seed phrase “carry out.” It excludes common forms of *be*, *do*, and *have* to reduce auxiliary matches. For each verb, it tries an exact seed match, a WordNet verb lemma, WordNet verb synonyms, and the manual verb table in that order. Synonym matching uses all available verb senses. A question takes the level supported by its strongest available method. When that method supports multiple levels, the question goes to review with an empty level. Questions with no matches also go to review. Tagging errors, multiple verb senses, and verbs that describe background activity can all affect the proposed level.
 
 The default output is `data/bloom-results/`.
 
@@ -115,11 +115,11 @@ To review a question, copy `questions_to_review.csv` to a separate file, fill in
 
 ## 5. Answer Toxicity — Two-Person Requirement
 
-- Use a pretrained model such as [Detoxify](https://github.com/unitaryai/detoxify) to score each answer from 0 (neutral) to 1 (toxic).
-- Record the model/version and preprocessing procedure. Treat scores as model estimates rather than definitive judgments about users.
-- Compute average answer toxicity for each directed user-pair edge and each user-pair/Bloom's-level edge. Report the number of scored answers alongside each mean.
-- Keep edge frequency based on distinct questions and toxicity means based on individual answers; document these different denominators.
-- Compare toxicity distributions and sample counts across Bloom's levels. Discuss uncertainty, class imbalance, model errors, and the limits of drawing conclusions from observational data.
+- Used a pretrained model such as [Detoxify](https://github.com/unitaryai/detoxify) to score each answer from 0 (neutral) to 1 (toxic). Higher scores mean the model detected stronger signs of toxicity. We did not train the model ourselves.
+- Recorded the model and preprocessing procedure. Treat scores as model estimates.
+- Computed average answer toxicity for each directed user-pair edge and each user-pair/Bloom's-level edge. Reported the number of scored answers alongside each mean.
+- We counted distinct questions for graph weights and individual scored answers for toxicity averages. If someone answered the same question twice, it counted once for the graph weight, but both scores went into the toxicity average.
+- We compared scores across Bloom levels alongside the number of answers in each group. The sample was small and uneven, and the model can misread technical language or quoted remarks, so we treated the results as estimates for this sample.
 
 ### Run the toxicity analysis
 
@@ -147,13 +147,12 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 
 ## Deliverables
 
-- Reproducible API collection and preprocessing scripts.
-- Raw and processed CSVs, with collection notes and a data dictionary.
-- Seed verbs, expanded mappings, unmatched verb list, and manual fallback lookup.
-- Question labels with classification evidence and answer-level toxicity scores.
-- Original and Bloom's-level network visualizations, edge tables, and centrality/HITS results.
-- Analysis notebook or report covering methods, label validation, findings, and limitations.
-- Shared final report and presentation video explaining both partners' contributions.
+- Python scripts for data collection, cleaning, Bloom classification, network analysis, and toxicity scoring.
+- Question and answer indexes, collection notes, and a data dictionary. The repository includes the indexes used to reproduce the graph; the original raw post text and individual toxicity exports are not included.
+- Bloom seed verbs, a manual lookup table, reviewed question labels, unmatched verbs, and coverage counts.
+- One overall network graph and six Bloom-level graphs, along with edge tables and centrality and HITS scores.
+- Bloom-level toxicity summaries, automated tests, and instructions for running the tests.
+- A final report and presentation covering the methods, results, limitations, and both partners’ contributions.
 
 ## Work Plan
 
@@ -172,9 +171,9 @@ Scores are estimates based on cleaned prose and the model can truncate long answ
 - **Partner 2:** Lead text preprocessing, Bloom's classification, verb expansion, manual mappings, and toxicity scoring.
 - **Both partners:** Agree on schemas and labeling rules, audit classifications, interpret results, integrate the pipeline, and prepare the report and presentation. See the final report for actual contributions.
 
-## Planned Tech Stack
+## Tools Used
 
-Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
+We used Python, pandas, NumPy, requests, NetworkX, NLTK/WordNet, Matplotlib, Jupyter, and a pretrained toxicity model such as Detoxify. Dependencies will be updated as the corresponding components are implemented.
 
 ## Repository Status
 The collection, preprocessing, directed network, Bloom classification and expansion, and toxicity pipeline are implemented. The report demonstrates them with seven figures, network metrics, the review decisions and verb coverage, and recorded toxicity summaries. Legacy search code in `src/stackwise/search.py` belongs to the earlier proposal.
@@ -192,7 +191,7 @@ The collection, preprocessing, directed network, Bloom classification and expans
 ## Final Report and Presentation
 
 - [Final report](docs/final-report.md)
-- https://www.youtube.com/watch?v=ZXEqynCVQJc and [transcript](docs/presentation-transcript.md)
+- [Presentation video]https://www.youtube.com/watch?v=ZXEqynCVQJc and [transcript](docs/presentation-transcript.md)
 - [Reproduction protocol and data dictionary](docs/final-analysis.md)
 
 ## Getting Started
