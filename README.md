@@ -69,18 +69,23 @@ Unweighted HITS assigns higher hub scores to answerers who point to high-authori
 ## 3. Bloom's Taxonomy Classification
 
 - Use the supplied [Bloom's verbs table for computing](https://ccecc.acm.org/assessment/blooms-for-computing) to classify question titles and prose as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
+- Look for action words in each question’s title and text. Use the supplied Bloom’s verb table to label the question as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
+- Save the words that helped you choose the label and how you matched them. If the words suggest different levels or none match, read the whole question and write down the label you chose and why.
+- Double-check a sample of labels. Explain why verbs can be misleading: a question might mention what the asker already tried, while asking for help with something else.
+- In the graph, separate each answerer-to-asker connection by Bloom level. Make the connection thicker when that person answered more different questions at that level. If the graph gets crowded, show one overall graph and six smaller graphs, one per level.
+
+## 4. Verb Set Expansion — Two-Person Requirement
+
+- Check for an exact match in the table first.
+- If there’s no match, use WordNet to try the verb’s basic form, like changing “comparing” to “compare.” If that still doesn’t work, try synonyms.
+- If a word or its synonyms point to multiple levels, use the question’s meaning to decide and document your rule.
+- Save a list of verbs that still don’t match. Make a small lookup table where you assign a level by hand and explain why.
+- Report how many matches came from each step: exact matches, basic forms, synonyms, and manual matches.
 - Extract verbs and preserve the matching evidence and classification method for each question.
 - Document a consistent rule for questions matching multiple levels. Manually review ambiguous or unmatched questions and record the final label and rationale instead of silently assigning a default level.
 - Audit a sample of question labels and discuss the limitations of using verbs as a proxy for cognitive level.
 - Create a separate edge for each user pair and Bloom's level, weighted by distinct questions answered at that level. Present the original network plus six level-specific graphs if parallel edges become cluttered.
 
-## 4. Verb Set Expansion — Two-Person Requirement
-
-- Lemmatize extracted verbs using NLTK WordNet morphology, such as Morphy, and match their base forms against the supplied table.
-- Use [WordNet](https://www.nltk.org/howto/wordnet.html) verb synonyms for verbs still unmatched after lemmatization.
-- Document how ambiguous senses and synonyms matching multiple levels are resolved.
-- Export the remaining unmatched verbs and create a manual fallback lookup mapping them to Bloom's levels, with a rationale for each mapping.
-- Report coverage from direct matching, lemmatization, synonym expansion, and manual fallback separately.
 
 ### Run the classifier
 
