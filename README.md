@@ -18,11 +18,11 @@ Research questions:
 
 ## 1. Data Collection and Preparation
 
-- Use the official [Stack Exchange API](https://api.stackexchange.com/) to collect questions and their answers for the `python` tag.
-- Run a pilot collection, then document a feasible date window and sample size based on API limits and available interactions.
-- Export question and answer CSVs with post IDs, user IDs, titles, bodies, tags, timestamps, and accepted-answer indicators where available.
-- Document collection parameters, pagination, quota/backoff handling, and missing records. Exclude interactions without identifiable asker or answerer IDs from the graph and report the exclusions.
-- Clean HTML and separate code from prose so code tokens do not dominate verb matching or toxicity scoring. Preserve raw text for review.
+- We used the official [Stack Exchange API](https://api.stackexchange.com/) to collect questions and their answers for the `python` tag.
+- We ran a pilot collection first, then chose a fixed date window and sample size for the final analysis. The final sample included 25 questions and 27 answers.
+- We saved the questions and answers in separate CSV files linked by question_id. The files include post IDs, user IDs, text, timestamps, and accepted-answer information where available.
+- We documented the collection settings, how the script fetched multiple pages, and how it handled API limits and wait requests. Answers with missing asker or answerer IDs were excluded from the graph and counted separately.
+- We kept the original HTML and split the written text from the code. For Bloom’s classification, we used the question title and cleaned text. For toxicity scoring, we used the cleaned answer text. The extracted code is stored separately in code_text.
 - The pilot script collects Python-tagged questions and answers. It saves the original HTML and cleaned text in two CSV files linked by `question_id`.
 
 After installing the dependencies, run these commands from the project folder:
@@ -38,13 +38,13 @@ The processed CSVs retain the original `body_html`, question titles, IDs, and ot
 
 ## 2. User Interaction Network
 
-- Represent users as nodes, with directed edges from answerer to asker.
-- Weight edges by the number of distinct questions answered between each user pair. Multiple answers by one user to the same question count once toward this weight.
-- Size nodes by combined asking and answering activity in the collected dataset; scale edge thickness by edge weight.
-- Analyze the full collected network and display an induced subgraph of approximately 20 users selected by activity. Document the selection rule and omitted interactions.
-- Calculate in-degree centrality, out-degree centrality, HITS hub scores, and HITS authority scores. Report full-network metrics for the displayed users, with weighted interaction totals reported separately from degree centrality.
-- Interpret scores according to the edge direction: incoming edges indicate receiving answers and outgoing edges indicate providing answers. Explain the structural meaning of hubs and authorities without assuming these scores directly measure expertise.
-
+- Each node represents a Stack Overflow user. An arrow points from the answerer to the asker, showing who helped whom.
+- An arrow’s weight counts how many different questions the answerer answered for that asker. If someone posted two answers to the same question, it counted once toward that arrow’s weight.
+- Larger nodes represent users with more asking and answering activity. Thicker arrows represent more questions answered between the same pair of users.
+- We calculated the metrics on the full network and used the 20 most active users for the main figure so it was easier to read. The figure only shows arrows between users in that group.
+- We reported in-degree and out-degree centrality, HITS hub and authority scores, and weighted interaction totals separately. Incoming links show who answered a user’s questions; outgoing links show whose questions that user answered.
+- In our network, a high hub score highlights an answerer connected to high-scoring askers. A high authority score highlights an asker who received answers from high-scoring hubs. These scores describe the connection pattern in our sample; they don’t measure Python expertise.
+  
 ### Run the network analysis
 
 After collecting the CSVs, run the following from the repository root. Generate Bloom’s labels first to populate the six level-specific graphs.
@@ -68,11 +68,11 @@ Unweighted HITS assigns higher hub scores to answerers who point to high-authori
 
 ## 3. Bloom's Taxonomy Classification
 
-- Use the supplied [Bloom's verbs table for computing](https://ccecc.acm.org/assessment/blooms-for-computing) to classify question titles and prose as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
-- Look for action words in each question’s title and text. Use the supplied Bloom’s verb table to label the question as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
-- Save the words that helped you choose the label and how you matched them. If the words suggest different levels or none match, read the whole question and write down the label you chose and why.
-- Double-check a sample of labels. Explain why verbs can be misleading: a question might mention what the asker already tried, while asking for help with something else.
-- In the graph, separate each answerer-to-asker connection by Bloom level. Make the connection thicker when that person answered more different questions at that level. If the graph gets crowded, show one overall graph and six smaller graphs, one per level.
+- Used the supplied [Bloom's verbs table for computing](https://ccecc.acm.org/assessment/blooms-for-computing) to classify question titles and prose as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
+- Looked for action words in each question’s title and text. Use the supplied Bloom’s verb table to label the question as Remembering, Understanding, Applying, Analyzing, Evaluating, or Creating.
+- Saved the words that helped you choose the label and how you matched them. If the words suggest different levels or none match, read the whole question and write down the label you chose and why.
+- Double-checked a sample of labels. Explain why verbs can be misleading: a question might mention what the asker already tried, while asking for help with something else.
+- In the graph, we separated each answerer-to-asker connection by Bloom level. Make the connection thicker when that person answered more different questions at that level. If the graph gets crowded, show one overall graph and six smaller graphs, one per level.
 
 ## 4. Verb Set Expansion — Two-Person Requirement
 
