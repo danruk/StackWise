@@ -4,15 +4,14 @@
 StackWise is a two-person COSC 329 project that builds and analyzes a knowledge network from Stack Overflow. It combines social network analysis and text analysis to study who helps whom, the cognitive levels of questions and the toxicity of answers.
 
 
-**Start here:** [Final report](docs/final-report.md) · [Testing and reproduction](docs/testing.md) · [Figures](docs/figures/) · [Results and source links](docs/results/) · [Presentation transcript](docs/presentation-transcript.md)
+**Start here:** [Final report](docs/final-report.md) · [Testing and reproduction](docs/testing.md) · [Figures](docs/figures/) · [Results and source links](docs/results/) · [Presentation transcript](docs/presentation-transcript.md) . [Presentation video] https://www.youtube.com/watch?v=ZXEqynCVQJc
 
 ## Project Goal and Scope
-
-The project follows the assignment's two-person option: all one-person requirements, plus verb set expansion and answer toxicity labeling. This replaces the previous search and recommendation proposal.
+We built a network to see who answers whose Python questions on Stack Overflow. We followed the assignment’s two-person option, which includes the core network and Bloom’s classification tasks, plus verb set expansion and answer toxicity scoring. 
 
 Research questions:
 
-- Which users are active askers, answer providers, hubs, and authorities?
+- Which users are active askers, answer providers, hubs and authorities?
 - How do user interactions differ across Bloom's taxonomy levels?
 - How does answer toxicity vary with the level of questions asked?
 
@@ -191,7 +190,7 @@ The collection, preprocessing, directed network, Bloom classification and expans
 ## Final Report and Presentation
 
 - [Final report](docs/final-report.md)
-- [Presentation video]https://www.youtube.com/watch?v=ZXEqynCVQJc and [transcript](docs/presentation-transcript.md)
+- [Presentation video] https://www.youtube.com/watch?v=ZXEqynCVQJc and [transcript](docs/presentation-transcript.md)
 - [Reproduction protocol and data dictionary](docs/final-analysis.md)
 
 ## Getting Started
