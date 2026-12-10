@@ -47,7 +47,7 @@ The processed CSVs retain the original `body_html`, question titles, IDs, and ot
   
 ### Run the network analysis
 
-After collecting the CSVs, run the following from the repository root. Generate Bloom’s labels first to populate the six level-specific graphs.
+After collecting the CSVs, run the following from the repository root. Generated Bloom’s labels first to populate the six level-specific graphs.
 
 ```bash
 python3 scripts/build_network.py
