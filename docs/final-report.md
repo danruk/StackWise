@@ -79,4 +79,4 @@ Repository history attributes the pilot collector, scope documentation, and inte
 
 The [test cases](../tests/test_stackwise.py) exercised API paging and backoff with mocked responses, preprocessing, Bloom matching and review validation, graph direction and weighting, centrality behavior, toxicity aggregation with fixed model scores, and consistency of the recorded tables. All seven passed. Separately, a fresh API collection reproduced the question IDs and automatic Bloom coverage and found one new answer. Rebuilding the graph with the [question index](results/question_index.csv) and [answer index](results/answer_index.csv) reproduced the recorded Bloom edges and user metrics exactly. The current checks did not rerun Detoxify on the original December 2 text. See the [testing notes](testing.md) for commands, criteria, and access to the test data. The [protocol and data dictionary](final-analysis.md) describe the full pipeline and snapshot requirements.
 
-https://www.youtube.com/watch?v=ZXEqynCVQJc· [Presentation transcript](presentation-transcript.md)
+https://www.youtube.com/watch?v=ZXEqynCVQJc · [Presentation transcript](presentation-transcript.md)
