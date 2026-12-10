@@ -12,7 +12,7 @@ StackWise analyzed a directed question-and-answer network from a fixed sample of
 
 ### Collection and preprocessing
 
-On December 2, 2026, StackWise retrieved the 25 newest questions tagged `python` created from November 1 at 00:00 UTC through November 8 at 00:00 UTC, with the end excluded. It fetched all answers available for those question IDs at retrieval. The collector followed API pagination and backoff and recorded a reusable snapshot. All 27 answers had a matching question and both user IDs. Preprocessing decoded HTML, separated code from prose, and retained the original HTML locally. The [analysis protocol](final-analysis.md) contains exact dates, field definitions, snapshot hashes, and commands. [Stack Exchange API v2.3](https://api.stackexchange.com/docs)
+On December 2, 2026, StackWise retrieved the 25 newest questions tagged `python` created from November 1 at 00:00 UTC through November 8 at 00:00 UTC, with the end excluded. It fetched all answers available for those question IDs at retrieval. The collector followed API pagination and backoff and recorded a reusable snapshot. All 27 answers had a matching question and both user IDs. Preprocessing decoded HTML, separated code from prose and retained the original HTML locally. The [analysis protocol](final-analysis.md) contains exact dates, field definitions, snapshot hashes, and commands. [Stack Exchange API v2.3](https://api.stackexchange.com/docs)
 
 ### Directed network
 
@@ -65,11 +65,11 @@ We expected the verb list to identify explicit requests, and adding synonyms did
 
 Applying was the largest category by question count, but Analyzing led by interaction count. These measure different things: one question can draw answers from several users, and other questions draw none. A larger sample from several time windows could compare interactions per question, and a sensitivity check could show how excluding self-answers affects HITS rankings.
 
-The chart's overlapping score ranges and small groups leave little evidence for a stable relationship between toxicity and Bloom level. A follow-up could sample more questions per level, check a subset of scores against independent human judgments of technical prose, and account for replies clustered within the same question when estimating uncertainty.
+The middle half of the toxicity scores overlapped for Applying and Analyzing. With only 27 answers and some levels represented by a single answer, we can’t tell whether the difference in average scores would hold in a larger sample.
 
 The convenience sample covers one tag, one short period, and the newest posts within that period. Posts may change after collection. Repeated interactions and answers to the same question can be related. The induced figure omits edges to and between users outside the displayed subset. HITS values are sensitive to the graph’s composition and describe connectivity in the sample.
 
-Technical language, ambiguous verb senses, removed code, and part-of-speech tagging errors can affect the labels. A single AI-assisted review provides one interpretation of each question and gives no estimate of agreement between independent reviewers. Detoxify scores are model estimates. Its comment-trained model can misread technical language, and truncation can remove context. The low observed scores and unequal group sizes limit comparisons.
+Technical language, ambiguous verb senses, removed code and part-of-speech tagging errors can affect the labels. A single AI-assisted review provides one interpretation of each question and gives no estimate of agreement between independent reviewers. Detoxify scores are model estimates. Its comment-trained model can misread technical language, and truncation can remove context. The low observed scores and unequal group sizes limit comparisons.
 
 ## Contributions
 
